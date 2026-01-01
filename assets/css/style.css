@@ -1,0 +1,70 @@
+/* Custom Styles for the Login Box Area */
+.login_box_area {
+    padding: 60px 0; /* Padding for the section */
+}
+
+.login_box_img {
+    position: relative; /* For absolute positioning of hover content */
+}
+
+.login_box_img img {
+    width: 100%; /* Full width for image */
+    height: auto; /* Maintain aspect ratio */
+}
+
+.hover {
+    position: absolute; /* Position the hover effect */
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Adjust position */
+    text-align: center; /* Center text */
+    color: white; /* Text color */
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+    padding: 20px; /* Padding around the text */
+    border-radius: 10px; /* Rounded corners */
+    opacity: 0; /* Hide initially */
+    transition: opacity 0.3s ease; /* Transition for visibility */
+}
+
+.login_box_img:hover .hover {
+    opacity: 1; /* Show on hover */
+}
+
+.login_form_inner {
+    background-color: #f8f8f8; /* Background color for the form */
+    padding: 30px; /* Padding for the form */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.primary-btn {
+    background-color: #FF5733; /* Button color */
+    color: #fff; /* White text */
+    padding: 10px 20px; /* Button padding */
+    border: none; /* No border */
+    border-radius: 5px; /* Rounded corners */
+    text-decoration: none; /* No underline */
+    font-weight: bold; /* Bold text */
+    transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+.primary-btn:hover {
+    background-color: #c0392b; /* Darker shade on hover */
+}
+
+.form-control {
+    border: 1px solid #ddd; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding */
+    transition: border-color 0.3s ease; /* Smooth transition */
+}
+
+.form-control:focus {
+    border-color: #FF5733; /* Change border color on focus */
+    box-shadow: 0 0 5px rgba(255, 87, 51, 0.5); /* Shadow on focus */
+}
+
+#checkError {
+    color: red; /* Error message color */
+    margin-top: 10px; /* Space above the error message */
+}

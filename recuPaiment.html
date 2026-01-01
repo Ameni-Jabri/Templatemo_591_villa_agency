@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de Paiement</title>
+    <link rel="stylesheet" href="css.css">
+    <script defer src="script.js"></script>
+</head>
+<body class="recu:body" onload="recuPaiment()" >
+    <div class="recu:receipt">
+        <div class="recu:icon-check">
+            <i class="recu:check">✔</i>
+        </div>
+        <h1 class="recu:title">Paiement Réussi !</h1>
+        <p class="recu:message">Merci pour votre achat. Votre paiement a été traité avec succès.</p>
+        <p class="recu:details">
+            Name client :<span id="transaction-id"> <span id="RefiranceReservationUserName">></span></span><br>
+            Montant : <span id="amount"><span>DT <span id="RefiranceReservationUser"></span></span></span>
+        </p>
+        <button class="recu:button"  onclick="rtourIndex()">Retour à l'accueil</button>
+    </div>
+</body>
+</html>

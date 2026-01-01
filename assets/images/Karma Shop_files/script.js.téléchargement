@@ -1,0 +1,1713 @@
+//fct to creat a new account/to regester new user
+function Signup() {
+  //
+  //recuperate data from inputs
+  // var firstName = document.getElementById("FN").value;
+  var firstName = inputsValues("FN");
+  // console.log("here is FN",firstName);
+  // var lastName = document.getElementById("LS").value;
+  var lastName = inputsValues("LS");
+  //console.log("here is L",lastName);
+  // var email = document.getElementById("mail").value;
+  var email = inputsValues("mail");
+  //console.log("here is mail",email);
+  // var pwd = document.getElementById("pwd").value;
+  var pwd = inputsValues("pwd");
+  // console.log("here is pwd",pwd);
+  // var Cpwd = document.getElementById("Cpwd").value;
+  var Cpwd = inputsValues("Cpwd");
+  // console.log("here is C.PWD",Cpwd);
+  // var Tel = document.getElementById("Tel").value;
+  var Tel = inputsValues("Tel");
+  // console.log("here is TEL",Tel);
+
+  ///
+  //validation 
+  //09/10/2024
+  //FN at least 3 charac (FN ou moins carac):if nbr of char >= alert ok 
+  //else alert not ok
+  //Validation: LN>=4;pwd>=5;Cpwd=pwd;Tel=8
+  //14/10/2024
+  //uniqueness of email
+  var T = JSON.parse(localStorage.getItem('users') || "[]");
+  var isEmailValid = true;
+  for (let i = 0; i < T.length; i++) {
+    if (T[i].Mail == email) {
+      document.getElementById("emailError").innerHTML = "this email already exists,pleae try again"
+      document.getElementById("emailError").style.color = "red"
+      isEmailValid = false;
+      break;
+    }
+    else {
+      document.getElementById("emailError").innerHTML = ""
+    }
+
+  }
+
+  var isFirstNameValid = vFn(firstName, 3);
+  validUser(isFirstNameValid, "FN should have at least 3 charac", "firstNameError");
+  // // console.log("here is TEL",isFirstNameValid);
+  // if (isFirstNameValid == false) {
+  //   document.getElementById("firstNameError").innerHTML = "FN should have at least 3 charac"
+  //   document.getElementById("firstNameError").style.color = "red"
+
+  // }
+  // else {
+  //   document.getElementById("firstNameError").innerHTML = ""
+  // }
+
+
+  var isLastNameValid = vFn(lastName, 4);
+  validUser(isLastNameValid, "last should have at least 4 charac", "lastNameError");
+  // console.log("here is TEL",isLastNameValid);
+  // if (isLastNameValid == false) {
+  //   document.getElementById("lastNameError").innerHTML = "last should have at least 4 charac"
+  //   document.getElementById("lastNameError").style.color = "red"
+
+  // }
+  // else {
+  //   document.getElementById("lastNameError").innerHTML = ""
+  // }
+  var isPwdValid = vFn(pwd, 5);
+  validUser(isPwdValid, "Pwd should have at least 5 charac", "PwdError");
+  // // console.log("here is TEL",isPwdValid);
+  // if (isPwdValid == false) {
+  //   document.getElementById("PwdError").innerHTML = "Pwd should have at least 5 charac"
+  //   document.getElementById("PwdError").style.color = "red"
+
+  // }
+  // else {
+  //   document.getElementById("PwdError").innerHTML = ""
+  // }
+  var isTelValid = vTel(Tel, 8);
+  validUser(isTelValid, "Tel should have at least 8 number", "TelError");
+  // console.log("here is TEL",isTelValid);
+  // if (isTelValid == false) {
+  //   document.getElementById("TelError").innerHTML = "Tel should have at least 8 number"
+  //   document.getElementById("TelError").style.color = "red"
+
+  // }
+  // else {
+  //   document.getElementById("TelError").innerHTML = ""
+  // }
+  var isCpwdValid = confPwd(pwd, Cpwd);
+  validUser(isCpwdValid, "Cpwd === pwd", "CpwdError");
+  // console.log("here is TEL",isCpwdValid);
+  // if (isCpwdValid == false) {
+  //   document.getElementById("CpwdError").innerHTML = "Cpwd === pwd"
+  //   document.getElementById("CpwdError").style.color = "red"
+  // }
+  // else {
+  //   document.getElementById("CpwdError").innerHTML = ""
+  // }
+  if (isFirstNameValid == true && isLastNameValid && isPwdValid && isCpwdValid && isTelValid && isEmailValid) {
+    //create json object 
+    // var T = JSON.parse(localStorage.getItem('users') || "[]");
+
+    var obj = {
+      id: generateId(T),
+      FN: firstName,
+      LS: lastName,
+      Mail: email,
+      Pwd: pwd,
+      Cpwd: Cpwd,
+      Tel: Tel,
+      Role: "Client"
+    }
+    //console.log("here is TEL",obj);
+    //first user:
+    //all other users
+    //var T = []; c'est la meme '[]'
+
+    // var T = JSON.parse(localStorage.getItem('users') || "[]");
+    T.push(obj);
+    localStorage.setItem('users', JSON.stringify(T))
+  }
+  location.reload();
+}
+function generateId(T) {
+  var idMax;
+  if (T.length == 0) {
+    idMax = 0;
+  } else {
+
+    idMax = T[0].id;
+    for (let i = 1; i < T.length; i++) {
+      if (T[i].id > idMax) {
+        idMax = (T[i].id);
+      }
+    }
+  }
+
+  return (idMax + 1);
+}
+
+function vFn(ch, nb) {
+  // var x = ch.length;
+  // if (x >= nb) {
+  //   return true;
+  // } else {
+  //   return false;
+  // }
+  return (ch.length >= nb);
+}
+function vTel(x, nb) {
+  // if (x.length == nb) {
+  //   return true;
+  // } else {
+  //   return false;
+  // }
+  return (x.length == nb);
+}
+function confPwd(ch1, ch2) {
+  // if (ch1 == ch2) {
+  //   return true;
+  // } else {
+  //    return false;
+  // }
+  //ou bien
+  return (ch1 == ch2);
+
+}
+
+function addProduct() {
+  // var name = document.getElementById("productName").value;
+  // var price = document.getElementById("Price").value;
+  // var stock = document.getElementById("Stock").value;
+  // var category = document.getElementById("Category").value;
+  var name = inputsValues("productName");
+  var price = inputsValues("Price");
+  var stock = inputsValues("Stock");
+  var category = inputsValues("Category");
+  var connectdUserId=localStorage.getItem("connectdUser");
+  //validation
+  var isproductNameValid = vFn(name, 2);
+  // if (isproductNameValid == false) {
+  //   document.getElementById("productNameError").innerHTML = "Name must be sup 2 characters";
+  //   document.getElementById("productNameError").style.color = "red";
+
+  // }
+  // else {
+  //   document.getElementById("productNameError").innerHTML = "";
+  // }
+  validUser(isproductNameValid, "Name must be sup 2 characters", "productNameError");
+
+  var ispriceValid = pricVal(price, 0);
+  // if (ispriceValid == false) {
+  //   document.getElementById("priceError").innerHTML = "Price must be sup 0";
+  //   document.getElementById("priceError").style.color = "red";
+
+  // }
+  // else {
+  //   document.getElementById("priceError").innerHTML = "";
+  // }
+  validUser(ispriceValid, "Price must be sup 0", "priceError");
+
+  var isstockValid = pricVal(stock, 20);
+  // if (isstockValid == false) {
+  //   document.getElementById("stockError").innerHTML = "stock sup 20";
+  //   document.getElementById("stockError").style.color = "red";
+  // }
+  // else {
+  //   document.getElementById("stockError").innerHTML = "";
+  // }
+  validUser(isstockValid, "stock sup 20", "stockError");
+
+  if (isproductNameValid == true && ispriceValid && isstockValid) {
+    // var obj = {
+    //productName: name,
+    // Price: price,
+    //  Stock: stock,
+    // Category: category,
+    // }
+    var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+    var product = {
+      id: generateId(productTab),
+      productName: name,
+      Price: price,
+      Stock: stock,
+      Category: category,
+      storeId:connectdUserId
+    }
+
+    //var T = JSON.parse(localStorage.getItem('product') || "[]");
+    // var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+    productTab.push(product);
+    localStorage.setItem('products', JSON.stringify(productTab))
+  }
+}
+function pricVal(x, nb) {
+  return (Number(x) > nb);
+}
+
+function addCategory() {
+  // var name = document.getElementById("Name").value;
+  var name = inputsValues("Name");
+  var isnameValid = vFn(name, 2);
+  // if (isnameValid == false) {
+  //   document.getElementById("nameError").innerHTML = "Name must be > 2 characters";
+  //   document.getElementById("nameError").style.color = "red";
+
+  // }
+  // else {
+  //   document.getElementById("nameError").innerHTML = "";
+  // }
+  var nameValid = validUser(isnameValid, "Name must be > 2 characters", "nameError");
+
+  if (nameValid == true) {
+    // var obj = {
+    //   Name: name,
+    // }
+    var category = {
+      Name: name,
+    }
+
+    var T = JSON.parse(localStorage.getItem('category') || "[]");
+    T.push(category);
+    localStorage.setItem('category', JSON.stringify(T))
+  }
+}
+
+function login() {
+  //get from inputs
+  // var email = document.getElementById("Email").value;
+  // var pwd = document.getElementById("PWD").value;
+  var email = inputsValues("Email");
+  var pwd = inputsValues("PWD");
+  //  getUser
+  //  getUser = (users) => {
+  //  console.log("user has been GET out of local storage (just before)")
+  //  return JSON.parse(window.localStorage.getItem("user"))
+  // }
+  var foundUsers;
+  //get user from LS 
+  var users = JSON.parse(localStorage.getItem("users") || "[]")
+  for (let i = 0; i < users.length; i++) {
+    if ((email == users[i].Mail) && (pwd == users[i].Pwd)) {
+      foundUsers = users[i];
+      console.log("theris foundusers", foundUsers);
+
+      break;
+    }
+  }
+  // if (foundUsers) {
+  //   // alert('ok')
+  //   //location.replace("index.html");
+  //   localStorage.setItem("connectdUser", foundUsers.id);
+  //   location.replace("products.html");
+  // } else {
+  //   document.getElementById("checkError").innerHTML = "please check agin";
+  //   document.getElementById("checkError").style.color = "red";
+  // }
+  if (foundUsers) {
+    if (foundUsers.Role == "Client") {
+      localStorage.setItem("connectdUser", foundUsers.id);
+      location.replace("products.html");
+    } else if (foundUsers.Role == "Store") {
+      if (foundUsers.Status == "not validated") {
+        document.getElementById("checkError").innerHTML = "account not yet validated by admin"
+      } else {
+        localStorage.setItem("connectdUser", foundUsers.id);
+        location.replace("store.html");
+      }
+    }
+    else {
+      localStorage.setItem("connectdUser", foundUsers.id);
+      location.replace("admin.html");
+    }
+  }
+  else {
+    document.getElementById("checkError").innerHTML = "please check agin";
+    document.getElementById("checkError").style.color = "red";
+  }
+
+}
+
+function displayProducts() {
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  var content = "";
+  for (let i = 0; i < productTab.length; i++) {
+    content = content +
+      `<div class="col-lg-3 col-md-6">
+						<div class="single-product">
+							<img class="img-fluid" src="img/product/p1.jpg" alt="">
+							<div class="product-details">
+								<h6>${productTab[i].productName}</h6>
+								<div class="price">
+									<h6>${productTab[i].Price} DT</h6>
+									<h6 class="l-through">210.00DT</h6>
+								</div>
+								<button class="btn btn-warning" onclick="goToDisplay(${productTab[i].id})">Display</button>	
+							</div>
+						</div>
+					</div>
+          `
+
+  }
+  document.getElementById("productsDiv").innerHTML = content;
+}
+function goToDisplay(id) {
+  localStorage.setItem("productId", id);
+  location.replace("productDetails.html")
+}
+//exercice
+
+// function dispDetailsProducts() {
+//   var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+//   var productId = localStorage.getItem('productId');
+//   var V = "";
+//   for (let i = 0; i < productTab.length; i++) {
+//   if (productId==productTab[i].id) {
+//       V = 
+//         ` <div class="s_product_text">
+//           <h3>${productTab[i].productName}</h3>
+//           <h2>${productTab[i].Price}DT</h2>
+//           <ul class="list">
+//             <li><a class="active" href="#"><span>Category</span> : ${productTab[i].Category}</a></li>
+//             <li><a href="#"><span>Availibility</span> :<span>${productTab[i].Stock}</span> "</a></li>
+//           </ul>`
+
+//         }
+//   }
+//   document.getElementById("productsDet").innerHTML =V;
+// }
+// 2 eme methode
+function dispDetailsProducts() {
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  var productId = localStorage.getItem('productId');
+  var foundProduct = {};
+  for (let i = 0; i < productTab.length; i++) {
+    if (productId == productTab[i].id) {
+      foundProduct = productTab[i];
+      break;
+    }
+  }
+  document.getElementById("productName").innerHTML = foundProduct.productName;
+  document.getElementById("productPrice").innerHTML = foundProduct.Price;
+  document.getElementById("productCategory").innerHTML = foundProduct.Category;
+  // document.getElementById("productStock").innerHTML =foundProduct.Stock;
+  if (foundProduct.Stock > 0) {
+    document.getElementById("productStock").innerHTML = "In Stock"
+    document.getElementById("productStock").style.color = "green"
+  } else {
+
+    document.getElementById("productStock").innerHTML = "Out of Stock"
+    document.getElementById("productStock").style.color = "red"
+  }
+}
+// function stock(p) {
+//   if (p>0) {
+//       document.getElementById("productsDet").innerHTML = "In Stock"
+//     document.getElementById("productsDet").style.color = "green"
+//   } else {
+
+//     document.getElementById("productsDet").innerHTML = "Out of Stock"
+//     document.getElementById("productsDet").style.color = "red"
+//   }
+// }
+
+function addToCart() {
+  var connectdUser = localStorage.getItem('connectdUser');
+  var productId = localStorage.getItem('productId');
+  var quantity = document.getElementById("Quantity").value;
+
+  // localStorage.setItem("Quantity", quantity);
+  var ordersTab = JSON.parse(localStorage.getItem('Orders') || "[]");
+  if (testQty(Number(quantity)) == true) {
+    newStock(productId, Number(quantity));
+    var orders = {
+      id: generateId(ordersTab),
+      orderQuantity: quantity,
+      orderUser: connectdUser,
+      orderproduct: productId,
+    }
+    ordersTab.push(orders);
+    localStorage.setItem('Orders', JSON.stringify(ordersTab));
+    //location.reload();
+    location.replace("basket.html");
+
+  }
+
+
+}
+
+function basket() {
+  var ordersTab = JSON.parse(localStorage.getItem('Orders') || "[]");
+  var s = 0;
+
+  var content = "";
+  for (let i = 0; i < ordersTab.length; i++) {
+    var TotalPrice = (ordersTab[i].orderQuantity) * (searchObjByIdAndKey(ordersTab[i].orderproduct, "products").Price);
+    s = s + TotalPrice;
+    content = content +
+      `  <tr>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span >${ordersTab[i].id}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${ordersTab[i].orderproduct}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                  <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${searchObjByIdAndKey(ordersTab[i].orderproduct, "products").productName}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                  <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${searchObjByIdAndKey(ordersTab[i].orderproduct, "products").Price}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${searchObjByIdAndKey(ordersTab[i].orderproduct, "products").Category}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${searchObjByIdAndKey(ordersTab[i].orderproduct, "products").Stock}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${searchObjByIdAndKey(ordersTab[i].orderUser, "users").id}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${searchObjByIdAndKey(ordersTab[i].orderUser, "users").FN}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${searchObjByIdAndKey(ordersTab[i].orderUser, "users").Mail}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${searchObjByIdAndKey(ordersTab[i].orderUser, "users").Tel}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                               
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${(ordersTab[i].orderQuantity)}</span>
+                                         
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${TotalPrice}</span>
+                                         
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                         <button type="button" class="btn btn-outline-dark">Delete</button>
+                                        </div>
+                                    </div>
+                                </td>
+                              </tr> `
+  }
+  content = content + `total sum : ${s}`;
+  document.getElementById("basketOrders").innerHTML = content;
+}
+
+function searchObjByIdAndKey(x, Key) {
+  var T = JSON.parse(localStorage.getItem(Key) || "[]")
+  var foundObj = {};
+  for (let i = 0; i < T.length; i++) {
+    if (T[i].id == x) {
+      foundObj = T[i];
+      break;
+    }
+
+  }
+  return (foundObj);
+}
+
+function testQty(X) {
+  var productId = localStorage.getItem('productId');
+  var foundProduct = searchObjByIdAndKey(productId, "products");
+
+  if (X > 0 && X <= Number(foundProduct.Stock)) {
+    return true;
+  } else {
+    document.getElementById("productQty").innerHTML = "Invalid quantity";
+    document.getElementById("productQty").style.color = "red";
+    return false;
+  }
+}
+
+
+function newStock(id, x) {
+  // var productId = localStorage.getItem('productId');
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  // var foundProduct = searchObjByIdAndKey(productId, "products");
+  for (let i = 0; i < productTab.length; i++) {
+    // if ( foundProduct.id==productTab[i].id) {
+    // if ( productId==productTab[i].id) {
+    if (id == productTab[i].id) {
+      productTab[i].Stock = Number(productTab[i].Stock) - x;;
+      break;
+    }
+  }
+  localStorage.setItem('products', JSON.stringify(productTab));
+}
+//displays my orders (orders of the connected users)
+//1 ere solution
+function displayMyOrders1() {
+  var ordersTab = JSON.parse(localStorage.getItem('Orders') || "[]");
+  var connectdUser = localStorage.getItem("connectdUser")
+  var content = "";
+  var s = 0;
+  for (let i = 0; i < ordersTab.length; i++) {
+    if (ordersTab[i].orderUser == connectdUser) {
+      var TotalPrice = (ordersTab[i].orderQuantity) * (searchObjByIdAndKey(ordersTab[i].orderproduct, "products").Price);
+      s = s + TotalPrice;
+      content = content + ` <tr>
+                              <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${searchObjByIdAndKey(ordersTab[i].orderproduct, "products").productName}</span>
+                                       </div>
+                                   </div>
+                               </td>
+                                 <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${searchObjByIdAndKey(ordersTab[i].orderproduct, "products").Price}</span>
+                                       </div>
+                                   </div>
+                               </td>
+                                <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${searchObjByIdAndKey(ordersTab[i].orderproduct, "products").Category}</span>
+                                       </div>
+                                   </div>
+                               </td>
+
+                               <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${(ordersTab[i].orderQuantity)}</span>
+                                        
+                                       </div>
+                                   </div>
+                               </td>
+                               <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${TotalPrice}</span>
+                                        
+                                       </div>
+                                   </div>
+                               </td>
+                               <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                        <button type="button" class="btn btn-outline-dark"  onclick="deletOrders1(${i})">Delete</button>
+                                       </div>
+                                   </div>
+                               </td>
+                             </tr>`
+    }
+
+  }
+  content = content + `total sum : ${s}`;
+  document.getElementById("basketMyOrders1").innerHTML = content;
+}
+//displays my orders (orders of the connected users)
+// 2 eme solution
+function displayMyOrders2() {
+  var ordersTab = JSON.parse(localStorage.getItem('Orders') || "[]");
+  var connectdUser = localStorage.getItem("connectdUser")
+  var content = "";
+  var s = 0;
+  var myOrders = [];
+  //search my orders
+  for (let i = 0; i < myOrders.length; i++) {
+    if (ordersTab[i].orderUser == connectdUser) {
+      myOrders.push(ordersTab[i]);
+
+    }
+
+  }
+  for (let i = 0; i < myOrders.length; i++) {
+
+    var TotalPrice = (myOrders[i].orderQuantity) * (searchObjByIdAndKey(myOrders[i].orderproduct, "products").Price);
+    s = s + TotalPrice;
+    content = content + ` <tr>
+                              <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${searchObjByIdAndKey(myOrders[i].orderproduct, "products").productName}</span>
+                                       </div>
+                                   </div>
+                               </td>
+                                 <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${searchObjByIdAndKey(myOrders[i].orderproduct, "products").Price}</span>
+                                       </div>
+                                   </div>
+                               </td>
+                                <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${searchObjByIdAndKey(myOrders[i].orderproduct, "products").Category}</span>
+                                       </div>
+                                   </div>
+                               </td>
+
+                               <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${(myOrders[i].orderQuantity)}</span>
+                                        
+                                       </div>
+                                   </div>
+                               </td>
+                               <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                         <span>${TotalPrice}</span>
+                                        
+                                       </div>
+                                   </div>
+                               </td>
+                               <td>
+                                   <div class="media">
+                                       <div class="d-flex">
+                                        <button type="button" class="btn btn-outline-dark"  onclick="deletOrders2(${i})">Delete</button>
+                                       </div>
+                                   </div>
+                               </td>
+                             </tr>`
+
+
+  }
+  content = content + `total sum : ${s}`;
+  document.getElementById("basketMyOrders2").innerHTML = content;
+}
+
+function profile() {
+  // var users = JSON.parse(localStorage.getItem("users") || "[]");
+  // var connectdUser = localStorage.getItem("connectdUser");
+  // var foundUsers = {};
+  // for (let i = 0; i < users.length; i++) {
+  //   if (users[i].id == connectdUser) {
+  //     foundUsers = users[i];
+  //   }
+  // }
+  var connectdUser = localStorage.getItem("connectdUser");
+  var foundUsers = searchObjByIdAndKey(connectdUser, "users")
+  document.getElementById("NameconnectdUser").innerHTML = foundUsers.FN;
+  document.getElementById("EmailconnectdUser").innerHTML = foundUsers.Mail;
+  document.getElementById("TelconnectdUser").innerHTML = foundUsers.Tel;
+
+}
+
+function validUser(x, msg, id) {
+  if (x == false) {
+    document.getElementById(id).innerHTML = msg;
+    document.getElementById(id).style.color = "red";
+
+  }
+  else {
+    document.getElementById(id).innerHTML = ""
+  }
+}
+function inputsValues(z) {
+  return document.getElementById(z).value;
+}
+//1 ere solution pour fct delet
+function deletOrders1(pos) {
+  var ordersTab = JSON.parse(localStorage.getItem('Orders') || "[]");
+  ordersTab.splice(pos, 1);
+  localStorage.setItem('Orders', JSON.stringify(ordersTab));
+  location.reload();
+}
+//2 eme solution pour fct delet
+function deletOrders2(id) {
+  var ordersTab = JSON.parse(localStorage.getItem('Orders') || "[]");
+  var pos = 0;
+  updateStockAfterDelet(id);
+  for (let i = 0; i < ordersTab.length; i++) {
+    if (ordersTab[i].id == id) {
+      pos = i;
+      break;
+    }
+
+  }
+
+  ordersTab.splice(pos, 1);
+  localStorage.setItem('Orders', JSON.stringify(ordersTab));
+  location.reload();
+}
+function updateStockAfterDelet(ordersId) {
+  var orders = searchObjByIdAndKey(ordersId, 'Orders');
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  for (let i = 0; i < productTab.length; i++) {
+    if (orders.orderproduct == productTab[i].id) {
+      productTab[i].Stock = Number(productTab[i].Stock) + Number(orders.orderQuantity);
+      break;
+    }
+
+  }
+  localStorage.setItem('products', JSON.stringify(productTab));
+}
+//dynamic header depending on connected or not(if connected ,who is connected )
+function generateHeader() {
+  var connectdUserId = localStorage.getItem("connectdUser");
+  // console.log("connectdUserId", connectdUserId);
+  var connectdUser = searchObjByIdAndKey(connectdUserId, 'users');
+  // console.log("connectdUser", connectdUser);
+
+  var content = "";
+  //user connected
+  if (connectdUserId) {
+    //User is a client
+    if (connectdUser.Role == "Client") {
+      content = `  <div class="main_menu">
+            <nav class="navbar navbar-expand-lg navbar-light main_box">
+                <div class="container">
+                    <!-- Brand and toggle get grouped for better mobile display -->
+                    <a class="navbar-brand logo_h" href="index.html"><img src="img/logo.png" alt=""></a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse"
+                        data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <!-- Collect the nav links, forms, and other content for toggling -->
+                    <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+                        <ul class="nav navbar-nav menu_nav ml-auto">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="products.html">Product</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li> 
+                            <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+                            <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                            <li class="nav-item"><a class="nav-link" href="basket.html">Basket</a></li>
+                            <li class="nav-item"><button class="nav-link btn btn-link"   onclick="logOut()" href="index.html">LogOut</button></li>
+
+                        </ul>
+                       
+                    </div>
+                </div>
+            </nav>
+        </div>
+        
+        `
+
+    } else if (connectdUser.Role == "Store") {
+      content = `  <div class="main_menu">
+      <nav class="navbar navbar-expand-lg navbar-light main_box">
+          <div class="container">
+              <!-- Brand and toggle get grouped for better mobile display -->
+              <a class="navbar-brand logo_h" href="index.html"><img src="img/logo.png" alt=""></a>
+              <button class="navbar-toggler" type="button" data-toggle="collapse"
+                  data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                  aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+              </button>
+              <!-- Collect the nav links, forms, and other content for toggling -->
+              <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+                  <ul class="nav navbar-nav menu_nav ml-auto">
+                      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                      <li class="nav-item"><a class="nav-link" href="addProducts.html">Add Product</a></li>
+                      <li class="nav-item"><a class="nav-link" href="store.html">Dashbord Store</a></li>
+ <li class="nav-item"><button class="nav-link btn btn-link"   onclick="logOut()" href="index.html">LogOut</button></li>                  </ul>
+                 
+              </div>
+          </div>
+      </nav>
+  </div>`
+
+    }
+    else {
+      content = `  <div class="main_menu">
+      <nav class="navbar navbar-expand-lg navbar-light main_box">
+          <div class="container">
+              <!-- Brand and toggle get grouped for better mobile display -->
+              <a class="navbar-brand logo_h" href="index.html"><img src="img/logo.png" alt=""></a>
+              <button class="navbar-toggler" type="button" data-toggle="collapse"
+                  data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                  aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+              </button>
+              <!-- Collect the nav links, forms, and other content for toggling -->
+              <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+                  <ul class="nav navbar-nav menu_nav ml-auto">
+                      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                      <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                      <li class="nav-item"><a class="nav-link" href="admin.html">Dashbord</a></li>
+ <li class="nav-item"><button class="nav-link btn btn-link"   onclick="logOut()" href="index.html">LogOut</button></li>                  </ul>
+                 
+              </div>
+          </div>
+      </nav>
+  </div>`
+
+    }
+
+  }
+  else {
+    content = `
+      <div class="main_menu">
+    <nav class="navbar navbar-expand-lg navbar-light main_box">
+      <div class="container">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <a class="navbar-brand logo_h" href="index.html"><img src="img/logo.png" alt=""></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+          <ul class="nav navbar-nav menu_nav ml-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                          <li class="nav-item"><a class="nav-link" href="signup.html">Signup</a></li>
+                          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          </ul>
+         
+        </div>
+      </div>
+    </nav>
+  </div>
+       `
+
+  }
+  document.getElementById("Generate Header").innerHTML = content;
+}
+function signupStore() {
+  var firstName = inputsValues("FN");
+  var lastName = inputsValues("LS");
+  var email = inputsValues("mail");
+  var pwd = inputsValues("pwd");
+  var StoreName = inputsValues("Sname");
+  var StoreAddress = inputsValues("Saddress");
+  var Tel = inputsValues("Tel");
+  var T = JSON.parse(localStorage.getItem('users') || "[]");
+  var isEmailValid = true;
+  for (let i = 0; i < T.length; i++) {
+    if (T[i].Mail == email) {
+      document.getElementById("emailErrorStore").innerHTML = "this email already exists,pleae try again"
+      document.getElementById("emailErrorStore").style.color = "red"
+      isEmailValid = false;
+      break;
+    }
+    else {
+      document.getElementById("emailErrorStore").innerHTML = ""
+    }
+
+  }
+
+  var isFirstNameValid = vFn(firstName, 3);
+  validUser(isFirstNameValid, "FN should have at least 3 charac", "firstNameErrorStore");
+  var isLastNameValid = vFn(lastName, 4);
+  validUser(isLastNameValid, "last should have at least 4 charac", "lastNameErrorStore");
+  var isPwdValid = vFn(pwd, 5);
+  validUser(isPwdValid, "Pwd should have at least 5 charac", "PwdErrorStore");
+  var isTelValid = vTel(Tel, 8);
+  validUser(isTelValid, "Tel should have at least 8 number", "TelErrorStore");
+  if (isFirstNameValid == true && isLastNameValid && isPwdValid && isTelValid && isEmailValid) {
+    var obj = {
+      id: generateId(T),
+      FN: firstName,
+      LS: lastName,
+      Mail: email,
+      Pwd: pwd,
+      Sname: StoreName,
+      Saddress: StoreAddress,
+      Tel: Tel,
+      Role: "Store",
+      Status: "not validated"
+    }
+    T.push(obj);
+    localStorage.setItem('users', JSON.stringify(T))
+  }
+  location.reload();
+}
+function logOut() {
+  localStorage.removeItem("connectdUser");
+  location.replace("index.html")
+}
+function displayAdminProduct() {
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  var content = "";
+  for (let i = 0; i < productTab.length; i++) {
+
+    content = content +
+      `  <tr>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span >${productTab[i].id}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                          <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].storeId}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${(searchObjByIdAndKey(productTab[i].storeId,'users')).Sname}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                               
+                                  <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].productName}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].Stock}</span>
+                                         
+                                        </div>
+                                    </div>
+                                </td>
+                                  <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].Price}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].Category}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            
+                              
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                       <button type="button" class="btn btn-warning"  onclick="editAdminProduct(${productTab[i].id})">Edit</button>
+                                         </div>
+                                       <div class="d-flex">
+                                        <button type="button" class="btn btn-danger"   onclick="deletAdminProduct(${productTab[i].id})">Delete</button>
+                                         </div>
+                                    </div>
+                                </td>
+                              </tr> `
+  }
+
+  document.getElementById("AdminProduct").innerHTML = content;
+
+}
+//fct display all product of tout store
+function displayStoreProduct() {
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  var content = "";
+  for (let i = 0; i < productTab.length; i++) {
+
+    content = content +
+      `  <tr>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span >${productTab[i].id}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].storeId}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${(searchObjByIdAndKey(productTab[i].storeId,'users')).Sname}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                               
+                                  <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].productName}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].Stock}</span>
+                                         
+                                        </div>
+                                    </div>
+                                </td>
+                                  <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].Price}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].Category}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            
+                              
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                       <button type="button" class="btn btn-warning"  onclick="editAdminProduct(${productTab[i].id})">Edit</button>
+                                         </div>
+                                       <div class="d-flex">
+                                        <button type="button" class="btn btn-danger"   onclick="deletAdminProduct(${productTab[i].id})">Delete</button>
+                                         </div>
+                                    </div>
+                                </td>
+                              </tr> `
+  }
+
+  document.getElementById("StoreProduct").innerHTML = content;
+
+}
+function displayMyStoreProduct() {
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  var connectdUserId=localStorage.getItem("connectdUser");
+  var content = "";
+  for (let i = 0; i < productTab.length; i++) {
+if (productTab[i].storeId==connectdUserId) {
+    content = content +
+      `  <tr>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span >${productTab[i].id}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                          
+                                  <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].productName}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].Stock}</span>
+                                         
+                                        </div>
+                                    </div>
+                                </td>
+                                  <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].Price}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${productTab[i].Category}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            
+                              
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                       <button type="button" class="btn btn-warning"  onclick="editAdminProduct(${productTab[i].id})">Edit</button>
+                                         </div>
+                                       <div class="d-flex">
+                                        <button type="button" class="btn btn-danger"   onclick="deletAdminProduct(${productTab[i].id})">Delete</button>
+                                         </div>
+                                    </div>
+                                </td>
+                              </tr> `
+  }
+  }
+
+  document.getElementById("MyStoreProduct").innerHTML = content;
+
+}
+
+function deletAdminProduct(id) {
+  var ordersTab = JSON.parse(localStorage.getItem('Orders') || "[]");
+  for (let i = (ordersTab.length - 1); i >= 0; i--) {
+    if (ordersTab[i].orderproduct == id) {
+      ordersTab.splice(i, 1);
+
+    }
+
+  }
+  localStorage.setItem('Orders', JSON.stringify(ordersTab));
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  var pos;
+  for (let i = 0; i < productTab.length; i++) {
+    if (productTab[i].id == id) {
+      pos = i;
+      break;
+    }
+
+  }
+  productTab.splice(pos, 1);
+  localStorage.setItem('products', JSON.stringify(productTab));
+  location.reload();
+}
+
+function displayAdminOrders() {
+
+  var ordersTab = JSON.parse(localStorage.getItem('Orders') || "[]");
+  var content = "";
+  for (let i = 0; i < ordersTab.length; i++) {
+
+    content = content +
+      `  <tr>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span >${ordersTab[i].id}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                        
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${ordersTab[i].orderUser}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                
+                                  <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${ordersTab[i].orderproduct}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                 <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                          <span>${ordersTab[i].orderQuantity}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            
+                              
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                       <button type="button" class="btn btn-warning">Edit</button>
+                                         </div>
+                                       <div class="d-flex">
+                                        <button type="button" class="btn btn-danger">Delete</button>
+                                         </div>
+                                    </div>
+                                </td>
+                              </tr> `
+  }
+
+  document.getElementById("AdminOrders").innerHTML = content;
+
+
+}
+function editAdminProduct(id) {
+  var product = searchObjByIdAndKey(id, 'products')
+
+  var content = `  
+	<div class="login_form_inner">
+						<div class="row login_form" >
+						
+							<div class="col-md-12 form-group">
+								<input type="number" class="form-control" id='newPrice' value='${product.Price}'
+							>
+
+							</div>
+							<div class="col-md-12 form-group">
+								<input type="number" class="form-control" id='newStock' value='${product.Stock}'
+								>
+						</div>
+							<div class="col-md-12 form-group">
+								<button type="submit" value="submit" class="primary-btn" onclick="enregisterEdit(${id})">Confirm Edit</button>
+								<span id=""></span>
+							</div>
+					</div>`
+  document.getElementById("editAdminProduct").innerHTML = content;
+}
+function enregisterEdit(id) {
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  var newPrice = document.getElementById('newPrice').value;
+  var newStock = document.getElementById('newStock').value;
+
+  for (let i = 0; i < productTab.length; i++) {
+    if (id == productTab.id) {
+      productTab[i].Price = newPrice;
+      productTab[i].Stock = newStock;
+      break;
+    }
+  }
+  localStorage.setItem('products', JSON.stringify(productTab));
+  location.reload();
+}
+function search() {
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  var nameProduct = document.getElementById('nameProduct').value;
+  var content = "";
+  for (let i = 0; i < productTab.length; i++) {
+    if (productTab[i].productName == nameProduct) {
+      content = content +
+        `<div class="col-lg-3 col-md-6">
+						<div class="single-product">
+							<img class="img-fluid" src="img/product/p1.jpg" alt="">
+							<div class="product-details">
+								<h6>${productTab[i].productName}</h6>
+								<div class="price">
+									<h6>${productTab[i].Price} DT</h6>
+									<h6 class="l-through">210.00DT</h6>
+								</div>
+								<button class="btn btn-warning" onclick="goToDisplay(${productTab[i].id})">Display</button>	
+							</div>
+						</div>
+					</div>
+          `
+    }
+  }
+  document.getElementById("searchProducts").innerHTML = content;
+
+}
+function displayAdminUsers() {
+  var users = JSON.parse(localStorage.getItem("users") || "[]");
+  var content = "";
+  for (let i = 0; i < users.length; i++) {
+    if (users[i].Role == "Client") {
+      content = content +
+        `  <tr>
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span >${users[i].id}</span>
+                                    </div>
+                                </div>
+                            </td>
+                    
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].FN}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            
+                              <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].Mail}</span>
+                                    </div>
+                                </div>
+                            </td>
+                             <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].Tel}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].Role}</span>
+                                    </div>
+                                </div>
+                            </td>
+                             <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>__</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>__</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td >
+                                <div class="media ">
+                                  
+                                   <div class="d-flex">
+                                    <button type="button" class="btn btn-danger">Delete</button>
+                                     </div>
+                                </div>
+                            </td>
+                          </tr> `
+    } else if (users[i].Role == "Store") {
+      if (users[i].Status == "not validated") {
+        content = content +
+          `  <tr>
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span >${users[i].id}</span>
+                                    </div>
+                                </div>
+                            </td>
+                    
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].FN}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            
+                              <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].Mail}</span>
+                                    </div>
+                                </div>
+                            </td>
+                             <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].Tel}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].Role}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].Status}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${users[i].Sname}</span>
+                                    </div>
+                                </div>
+                            </td>
+                        
+                          
+                            <td>
+                                <div class="media">
+                                   <div class="d-flex">
+                                    <button type="button" class="btn btn-danger">Delete</button>
+                                     </div>
+                                      <div class="d-flex">
+                                   <button type="button" class="btn btn-warning" onclick="validat(${users[i].id})">Validat</button>
+                                     </div>
+                                </div>
+                            </td>
+                          </tr> `
+      }
+
+      else {
+        content = content +
+          `  <tr>
+                          <td>
+                              <div class="media">
+                                  <div class="d-flex">
+                                    <span >${users[i].id}</span>
+                                  </div>
+                              </div>
+                          </td>
+                  
+                          <td>
+                              <div class="media">
+                                  <div class="d-flex">
+                                    <span>${users[i].FN}</span>
+                                  </div>
+                              </div>
+                          </td>
+                          
+                            <td>
+                              <div class="media">
+                                  <div class="d-flex">
+                                    <span>${users[i].Mail}</span>
+                                  </div>
+                              </div>
+                          </td>
+                           <td>
+                              <div class="media">
+                                  <div class="d-flex">
+                                    <span>${users[i].Tel}</span>
+                                  </div>
+                              </div>
+                          </td>
+                          <td>
+                              <div class="media">
+                                  <div class="d-flex">
+                                    <span>${users[i].Role}</span>
+                                  </div>
+                              </div>
+                          </td>
+                          <td>
+                              <div class="media">
+                                  <div class="d-flex">
+                                    <span>${users[i].Status}</span>
+                                  </div>
+                              </div>
+                          </td>
+                          <td>
+                              <div class="media">
+                                  <div class="d-flex">
+                                    <span>${users[i].Sname}</span>
+                                  </div>
+                              </div>
+                          </td>
+                      
+                        
+                          <td>
+                              <div class="media">
+                                 <div class="d-flex">
+                                  <button type="button" class="btn btn-danger">Delete</button>
+                                   </div>
+                                
+                              </div>
+                          </td>
+                        </tr> `;
+      }
+    }
+    else {
+      content = content + ``;
+    }
+
+  }
+
+  document.getElementById("AdminUsers").innerHTML = content;
+
+
+}
+function SignupAdmin() {
+  var firstName = inputsValues("FN");
+  var lastName = inputsValues("LS");
+  var email = inputsValues("mail");
+  var pwd = inputsValues("pwd");
+  var Tel = inputsValues("Tel");
+  var T = JSON.parse(localStorage.getItem('users') || "[]");
+  var isEmailValid = true;
+  for (let i = 0; i < T.length; i++) {
+    if (T[i].Mail == email) {
+      document.getElementById("emailErrorAdmin").innerHTML = "this email already exists,pleae try again"
+      document.getElementById("emailErrorAdmin").style.color = "red"
+      isEmailValid = false;
+      break;
+    }
+    else {
+      document.getElementById("emailErrorAdmin").innerHTML = ""
+    }
+
+  }
+
+  var isFirstNameValid = vFn(firstName, 3);
+  validUser(isFirstNameValid, "FN should have at least 3 charac", "firstNameErrorAdmin");
+  var isLastNameValid = vFn(lastName, 4);
+  validUser(isLastNameValid, "last should have at least 4 charac", "lastNameErrorAdmin");
+  var isPwdValid = vFn(pwd, 5);
+  validUser(isPwdValid, "Pwd should have at least 5 charac", "PwdErrorAdmin");
+  var isTelValid = vTel(Tel, 8);
+  validUser(isTelValid, "Tel should have at least 8 number", "TelErrorAdmin");
+  if (isFirstNameValid == true && isLastNameValid && isPwdValid && isTelValid && isEmailValid) {
+    var obj = {
+      id: generateId(T),
+      FN: firstName,
+      LS: lastName,
+      Mail: email,
+      Pwd: pwd,
+      Tel: Tel,
+      Role: "Admin"
+    }
+    T.push(obj);
+    localStorage.setItem('users', JSON.stringify(T))
+  }
+  location.reload();
+}
+function editProfile() {
+
+  var connectdUser = localStorage.getItem("connectdUser");
+  var usersProfile = searchObjByIdAndKey(connectdUser, 'users');
+  var content = `
+      <div class="login_form_inner">
+        <div class="row login_form">
+          <div class="col-md-12 form-group">
+            <input type="email" class="form-control" id="newMail" value="${usersProfile.Mail}">
+          </div>
+          <div class="col-md-12 form-group">
+            <input type="number" class="form-control" id="newTel" value="${usersProfile.Tel}">
+          </div>
+          <div class="col-md-12 form-group">
+            <button type="submit" value="submit" class="primary-btn" onclick="enregisterEditProfile(${connectdUser})">Confirm Edit</button>
+            <span id=""></span>
+          </div>
+        </div>
+      </div>`;
+  document.getElementById("editUsersProfile").innerHTML = content;
+}
+
+function enregisterEditProfile(id) {
+  var users = JSON.parse(localStorage.getItem('users') || "[]");
+  var newMail = document.getElementById('newMail').value;
+  var newTel = document.getElementById('newTel').value;
+
+  for (let i = 0; i < users.length; i++) {
+    if (id == users[i].id) {
+      users[i].Mail = newMail;
+      users[i].Tel = newTel;
+      break;
+    }
+  }
+
+  localStorage.setItem('users', JSON.stringify(users));
+  location.reload();
+}
+function validat(id) {
+  var users = JSON.parse(localStorage.getItem("users") || "[]");
+  for (let i = 0; i < users.length; i++) {
+    if (users[i].id == id) {
+      users[i].Status = "validated";
+      break;
+    }
+
+  }
+  localStorage.setItem('users', JSON.stringify(users));
+  location.reload();
+}
+function displayMyStoreOrders() {
+  var ordersTab = JSON.parse(localStorage.getItem('Orders') || "[]");
+  var productTab = JSON.parse(localStorage.getItem('products') || "[]");
+  var connectdUserId=localStorage.getItem("connectdUser");
+var T=[];
+  var content = "";
+  for (let i = 0; i < productTab.length; i++) {
+    if (productTab[i].storeId==connectdUserId) {
+      T.push(productTab[i]);
+    }
+  }
+
+ for (let i = 0; i< T.length; i++) { 
+ for (let j = 0; j < ordersTab.length; j++) {
+  
+if ( T[i].id==ordersTab[j].orderproduct ) {
+  content = content +
+  `  <tr>
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span >${ordersTab[j].id}</span>
+                                    </div>
+                                </div>
+                            </td>
+                    
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${ordersTab[j].orderUser}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            
+                              <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${ordersTab[j].orderproduct}</span>
+                                    </div>
+                                </div>
+                            </td>
+                             <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                      <span>${ordersTab[j].orderQuantity}</span>
+                                    </div>
+                                </div>
+                            </td>
+                        
+                          
+                            <td>
+                                <div class="media">
+                                    <div class="d-flex">
+                                   <button type="button" class="btn btn-warning">Edit</button>
+                                     </div>
+                                   <div class="d-flex">
+                                    <button type="button" class="btn btn-danger">Delete</button>
+                                     </div>
+                                </div>
+                            </td>
+                          </tr> `
+  }
+}
+}
+
+  document.getElementById("MyStoreOrders").innerHTML = content;
+
+  
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Réservez des villas et chambres de luxe pour vos vacances">
+    <title>Luxury Villas | Facebook</title>
+    <style>
+        :root {
+            --fb-blue: #1877f2;
+            --fb-hover: #165eab;
+            --fb-bg: #f0f2f5;
+            --fb-text: #050505;
+            --fb-secondary: #65676b;
+            --fb-divider: #ced0d4;
+            --fb-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            --spacing: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--fb-bg);
+            color: var(--fb-text);
+            line-height: 1.34;
+        }
+
+        /* Header Facebook */
+        .fb-header {
+            background: #ffffff;
+            box-shadow: var(--fb-shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .fb-logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 8px;
+        }
+
+        .fb-search {
+            background: var(--fb-bg);
+            border-radius: 50px;
+            padding: 8px 16px;
+            margin-left: 8px;
+            border: none;
+            width: 240px;
+        }
+
+        /* Page Content */
+        .page-container {
+            margin-top: 56px;
+            max-width: 940px;
+            margin-left: auto;
+            margin-right: auto;
+            background: #fff;
+        }
+
+        .cover-container {
+            position: relative;
+            background: #fff;
+        }
+
+        .cover-photo {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/api/placeholder/940/350');
+            background-size: cover;
+            background-position: center;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .page-identity {
+            padding: 16px;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        .page-avatar {
+            width: 168px;
+            height: 168px;
+            border-radius: 8px;
+            border: 4px solid #fff;
+            background: #fff;
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            box-shadow: var(--fb-shadow);
+        }
+
+        .page-info {
+            margin-left: 194px;
+        }
+
+        .page-name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .page-category {
+            color: var(--fb-secondary);
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        /* Navigation */
+        .page-nav {
+            border-top: 1px solid var(--fb-divider);
+            display: flex;
+            padding: 0 16px;
+            background: #fff;
+            position: sticky;
+            top: 56px;
+            z-index: 99;
+        }
+
+        .nav-item {
+            padding: 16px;
+            color: var(--fb-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item.active {
+            color: var(--fb-blue);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--fb-blue);
+        }
+
+        /* Posts Section */
+        .posts-section {
+            padding: 16px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .post {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: var(--fb-shadow);
+            margin-bottom: 16px;
+        }
+
+        .post-header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .post-meta {
+            flex: 1;
+        }
+
+        .post-author {
+            font-weight: 600;
+            color: var(--fb-text);
+            text-decoration: none;
+        }
+
+        .post-time {
+            color: var(--fb-secondary);
+            font-size: 13px;
+        }
+
+        .post-content {
+            padding: 4px 16px 16px;
+        }
+
+        .post-text {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .post-actions {
+            display: flex;
+            padding: 4px 16px;
+            border-top: 1px solid var(--fb-divider);
+        }
+
+        .action-button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: none;
+            font-size: 15px;
+            color: var(--fb-secondary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .action-button:hover {
+            background: var(--fb-bg);
+            border-radius: 4px;
+        }
+
+        .cta-button {
+            background: var(--fb-blue);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: var(--fb-hover);
+        }
+
+        .price-tag {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--fb-blue);
+            margin: 12px 0;
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                margin-top: 56px;
+            }
+
+            .cover-photo {
+                height: 200px;
+            }
+
+            .page-identity {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding-top: 80px;
+            }
+
+            .page-avatar {
+                width: 128px;
+                height: 128px;
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin-bottom: 16px;
+            }
+
+            .page-info {
+                margin-left: 0;
+            }
+
+            .page-nav {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .nav-item {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Facebook -->
+    <header class="fb-header">
+        <svg class="fb-logo" viewBox="0 0 36 36" aria-label="Logo Facebook">
+            <path fill="#1877F2" d="M15 35.8C6.5 34.3 0 26.9 0 18 0 8.1 8.1 0 18 0s18 8.1 18 18c0 8.9-6.5 16.3-15 17.8l-1-.8h-4l-1 .8z"/>
+            <path fill="#fff" d="M25 23l.8-5H21v-3.5c0-1.4.5-2.5 2.7-2.5H26V7.4c-1.3-.2-2.7-.4-4-.4-4.1 0-7 2.5-7 7v4h-4.5v5H15v12.7c1 .2 2 .3 3 .3s2-.1 3-.3V23h4z"/>
+        </svg>
+        <input type="search" class="fb-search" placeholder="Rechercher sur Facebook">
+    </header>
+
+    <!-- Container principal -->
+    <div class="page-container">
+        <!-- Cover et informations de la page   /api/placeholder/168/168 -->
+        <!-- <div class="cover-container">
+            <div class="cover-photo"> </div>
+            <div class="page-identity">
+                <img src="assets/images/favicon.png" alt="Logo Luxury Villas" class="page-avatar">
+                <div class="page-info">
+                    <h1 class="page-name">Luxury Villas</h1>
+                    <div class="page-category">Service de location • Hôtel de luxe</div>
+                    <button class="cta-button">Réserver maintenant</button>
+                </div>
+            </div>
+        </div> -->
+        <div class="cover-container">
+            <div class="cover-photo"><img src="assets/images/property-01.jpg" alt="Villa de luxe avec piscine" class="post-image">
+            </div>
+            <div class="page-identity">
+                <img src="assets/images/favicon.png" alt="Villa Avatar" class="page-avatar">
+                <div class="page-info">
+                    <h1 class="page-name">Luxury Villas</h1>
+                    <p class="page-category">Villas and Vacation Homes</p>
+                </div>
+            </div>
+        </div>
+        <!-- Navigation de la page -->
+        <nav class="page-nav">
+            <a href="#" class="nav-item active">Accueil</a>
+            <a href="#" class="nav-item">À propos</a>
+            <a href="#" class="nav-item">Photos</a>
+            <a href="#" class="nav-item">Avis</a>
+            <a href="#" class="nav-item">Vidéos</a>
+            <a href="#" class="nav-item">Plus</a>
+        </nav>
+
+        <!-- Section des publications -->
+        <section class="posts-section">
+            <!-- Publication Villa de Luxe -->
+            <article class="post">
+                <header class="post-header">
+                    <img src="assets/images/favicon.png" alt="Luxury Villas" class="post-avatar">
+                    <div class="post-meta">
+                        <a href="#" class="post-author">Luxury Villas</a><br>
+                        <span class="post-time">Il y a 2 heures</span>
+                    </div>
+                </header>
+                <div class="post-content">
+                    <p class="post-text">✨ Découvrez notre Villa de Luxe avec Piscine Privée ! Une expérience unique pour des vacances inoubliables.</p>
+                    <p class="price-tag">À partir de 3 000dt / nuit</p>
+                    <img src="assets/images/property-03.jpg" alt="Villa de luxe avec piscine" class="post-image">
+                </div>
+                <div class="post-actions">
+                    <button class="action-button">J'aime</button>
+                    <button class="action-button">Commenter</button>
+                    <button class="action-button">Partager</button>
+                </div>
+            </article>
+
+            <!-- Publication Villa Moderne -->
+            <article class="post">
+                <header class="post-header">
+                    <img src="assets/images/favicon.png" alt="Luxury Villas" class="post-avatar">
+                    <div class="post-meta">
+                        <a href="#" class="post-author">Luxury Villas</a><br>
+                        <span class="post-time">Hier</span>
+                    </div>
+                </header>
+                <div class="post-content">
+                    <p class="post-text">🌟 Notre Villa Moderne avec Spa : le mélange parfait entre luxe et détente. Réservez dès maintenant pour vivre une expérience exceptionnelle !</p>
+                    <p class="price-tag">À partir de 2 500dt / nuit</p>
+                    <img src="assets/images/property-05.jpg" alt="Villa moderne avec spa" class="post-image">
+                </div>
+                <div class="post-actions">
+                    <button class="action-button">J'aime</button>
+                    <button class="action-button">Commenter</button>
+                    <button class="action-button">Partager</button>
+                </div>
+            </article>
+
+            <!-- Publication Chambre Standard -->
+            <article class="post">
+                <header class="post-header">
+                    <img src="assets/images/favicon.png" alt="Luxury Villas" class="post-avatar">
+                    <div class="post-meta">
+                        <a href="#" class="post-author">Luxury Villas</a><br>
+                        <span class="post-time">Il y a 2 jours</span>
+                    </div>
+                </header>
+                <div class="post-content">
+                    <p class="post-text">🏨 Nos chambres standard avec vue : le confort accessible à tous ! Parfait pour les séjours d'affaires ou les courts séjours.</p>
+                    <p class="price-tag">À partir de 150dt / nuit</p>
+                    <img src="assets/images/property-01.jpg" alt="Chambre standard avec vue" class="post-image">
+                </div>
+                <div class="post-actions">
+                    <button class="action-button">J'aime</button>
+                    <button class="action-button">Commenter</button>
+                    <button class="action-button">Partager</button>
+                </div>
+            </article>
+        </section>
+    </div>
+</body>
+</html>

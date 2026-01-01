@@ -1,0 +1,68 @@
+/* styles.css Paiment */
+
+
+.paiment\:container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.paiment\:title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.paiment\:form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.paiment\:group {
+    display: flex;
+    flex-direction: column;
+}
+
+.paiment\:label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+    display: flex;
+    align-items: center;
+}
+
+.paiment\:icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.paiment\:input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 100%;
+}
+
+.paiment\:input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.paiment\:button {
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.paiment\:button:hover {
+    background-color: #0056b3;
+}

@@ -1,0 +1,1687 @@
+/* Custom Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+
+
+
+
+/* Image Container and Hover Effect */
+.login_box_img {
+    position: relative;
+}
+
+.login_box_img img {
+    width: 100%;
+    height: auto;
+}
+
+/* Hover Effect */
+.hover {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.login_box_img:hover .hover {
+    opacity: 1;
+}
+
+/* Button Styles */
+.centered-button {
+    background-color: #FF5733;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.primary-btn:hover,
+.centered-button:hover {
+    background-color: #c0392b;
+}
+
+/* Contact Page Layout */
+.contact-page {
+    padding: 60px 0;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* Centering Utility */
+.btn-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Fieldset */
+fieldset {
+    border: none;
+    padding: 0;
+}
+
+/* Centered Content Styles */
+.section-content {
+    position: relative;
+}
+
+.image-overlay {
+    /* position: relative; */
+    display: inline-block;
+}
+
+.centered-image-signup-login {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Overlay and Gradient */
+.gradient-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+    z-index: 1;
+}
+
+/* Centered Text Overlay */
+.text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    z-index: 2;
+}
+
+/* Text and Button in Center */
+.text-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    /* Fond blanc semi-transparent pour lisibilité */
+    padding: 0px auto;
+    /* Padding pour espacer le texte du bord */
+    border-radius: 8px;
+    /* Coins arrondis */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Ombre */
+    text-align: center;
+    /* Centrer le texte */
+    width: 190%;
+    /* Largeur ajustée pour ne pas déborder */
+    max-width: 400px;
+    /* Largeur maximale pour adaptation */
+    margin: 0 auto;
+    /* Centrer horizontalement */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.centered-text {
+    color: #333;
+    /* Couleur sombre pour contraste */
+    font-size: 18px;
+    /* Taille du texte */
+    margin: 0px auto;
+    /* Espacement entre les éléments */
+}
+
+.centered-button {
+    background-color: #FF5733;
+    /* Couleur du bouton */
+    color: #fff;
+    /* Couleur du texte */
+    padding: 0 px auto;
+    /* Espacement interne du bouton */
+    border: none;
+    /* Pas de bordure */
+    border-radius: 5px;
+    /* Coins arrondis */
+    cursor: pointer;
+    /* Pointeur au survol */
+    margin-top: 220px;
+    /* Espace au-dessus du bouton */
+}
+
+.centered-button:hover {
+    background-color: #c0392b;
+    /* Couleur de survol */
+}
+
+.login-melieu {
+    margin-top: 120px;
+}
+
+.signup-centered-button {
+    background-color: #FF5733;
+    /* Couleur du bouton */
+    color: #fff;
+    /* Couleur du texte */
+    padding: 15px;
+    /* Espacement interne du bouton */
+    border: none;
+    /* Pas de bordure */
+    border-radius: 5px;
+    /* Coins arrondis */
+    cursor: pointer;
+    /* Pointeur au survol */
+    margin-top: 160px;
+    /* Espace au-dessus du bouton */
+}
+
+.signup-text-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    /* Fond blanc semi-transparent pour lisibilité */
+    padding: 20px;
+    /* Padding pour espacer le texte du bord */
+    border-radius: 8px;
+    /* Coins arrondis */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Ombre */
+    text-align: center;
+    /* Centrer le texte */
+    width: 550%;
+    height: 50%;
+    /* Largeur ajustée pour ne pas déborder */
+    max-width: 400px;
+    /* Largeur maximale pour adaptation */
+    margin: 0 auto;
+    /* Centrer horizontalement */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.signup-text-2-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    /* Fond blanc semi-transparent pour lisibilité */
+    padding: 20px;
+    /* Padding pour espacer le texte du bord */
+    border-radius: 8px;
+    /* Coins arrondis */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Ombre */
+    text-align: center;
+    /* Centrer le texte */
+    width: 550%;
+    /* Largeur ajustée pour ne pas déborder */
+    max-width: 400px;
+    /* Largeur maximale pour adaptation */
+    margin: 0 auto;
+    /* Centrer horizontalement */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.select-signup {
+
+    background-color: rgba(214, 210, 210, 0.9);
+    /* Fond blanc semi-transparent pour lisibilité */
+    border-radius: 50px;
+    /* Coins arrondis */
+    margin-top: 5px;
+    margin-bottom: 30px;
+    margin-left: 2px;
+    /* margin-right: 3px; */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Ombre */
+}
+
+.margen-pading {
+    margin: 15px;
+
+}
+
+.margen-pading-ratch {
+
+    width: 4500%;
+    height: 10%;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    margin-left: 30px;
+
+
+}
+
+.margen-search {
+    margin: 60px;
+
+}
+
+.margen-pading-btn-sinup {
+    margin-top: 250px;
+
+}
+
+.margen-login-pading {
+    margin-top: 95px;
+    width: 580px;
+}
+
+.margen-1-pading {
+    margin-top: -40px;
+    width: 580px;
+}
+
+.margen-2-pading {
+    /* margin-top: -40px; */
+    width: 580px;
+}
+
+/* Style de base pour le conteneur */
+.flex-c-m {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+
+
+.sub-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+
+
+.input-group {
+    position: relative;
+}
+
+.input--style-3 {
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding: 10px 40px 10px 15px;
+    /* Add padding for the icon */
+    width: 100%;
+    transition: border-color 0.3s ease;
+}
+
+.input--style-3:focus {
+    border-color: #007bff;
+    /* Change border color on focus */
+    outline: none;
+}
+
+.input-group-text {
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-left: none;
+    /* Remove left border to create a seamless look */
+    border-radius: 0 5px 5px 0;
+    /* Only round the right corners */
+    display: flex;
+    align-items: center;
+    /* Center the icon vertically */
+}
+
+.input-group-text .fa {
+    color: #007bff;
+    /* Set icon color */
+    font-size: 1rem;
+    /* Adjust icon size */
+}
+
+input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="date"]:focus {
+    border-color: blue;
+    outline: none;
+    /* Supprime le contour par défaut */
+}
+
+input[type="date"]::placeholder {
+    color: #aaa;
+    /* Couleur du texte d'instructions */
+}
+
+.inline-box {
+    display: inline-block;
+    padding: 10px;
+    margin-right: 10px;
+    /* Espace entre les divs */
+}
+
+.container-div {
+    display: flex;
+    gap: 10px;
+    /* Espace entre les divs */
+}
+
+.box-div {
+    padding: 10px;
+
+}
+
+.box-div-Gender {
+    margin-top: -15px;
+    margin-left: 10px;
+    margin-right: 30px;
+    margin-bottom: 50px;
+}
+
+.search-container {
+    position: relative;
+    display: inline-block;
+}
+
+.search-container input[type="text"] {
+    padding-right: 30px;
+    /* Espace pour l'icône */
+}
+
+.search-container .fas,
+/* Pour Font Awesome */
+.search-container .material-icons,
+/* Pour Material Icons */
+.search-container .search-icon {
+    /* Pour l'image */
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+/* add maisons */
+/* Pour s'assurer que le login_box_area est bien centré */
+.login_box_area {
+    display: flex;
+    justify-content: center;
+    /* Centre horizontalement */
+    align-items: center;
+    /* Centre verticalement */
+    min-height: 100vh;
+    /* Prend toute la hauteur de la vue */
+    padding: 60px 0;
+    /* Espacement supérieur et inférieur */
+}
+
+.login_form_inner {
+    background-color: #ffffff;
+    /* Fond blanc pour le formulaire */
+    padding: 40px;
+    /* Rembourrage autour du formulaire */
+    border-radius: 8px;
+    /* Coins arrondis */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    /* Ombre légère */
+}
+
+/* margin Add Maisons  */
+.form-group {
+    margin-bottom: 20px;
+    /* Ajustez la valeur selon vos besoins */
+}
+
+.btn-primary-Add-Maison {
+    background-color: #271212;
+    /* Couleur de fond personnalisée */
+    color: #fff;
+    /* Couleur du texte */
+    border: none;
+    /* Supprime la bordure */
+    padding: 10px 20px;
+    /* Espacement intérieur */
+    border-radius: 5px;
+    /* Coins arrondis */
+    transition: background-color 0.3s;
+    /* Animation de transition */
+    margin-left: 190px;
+}
+
+.btn-primary-Add-1-Maison {
+    background-color: #271212;
+    /* Couleur de fond personnalisée */
+    color: #fff;
+    /* Couleur du texte */
+    border: none;
+    /* Supprime la bordure */
+    padding: 10px 20px;
+    /* Espacement intérieur */
+    border-radius: 5px;
+    /* Coins arrondis */
+    transition: background-color 0.3s;
+    /* Animation de transition */
+    /* margin-left:50px; */
+}
+
+.btn-Add-Maison :hover {
+    background-color: #271212;
+    /* Couleur de fond au survol */
+}
+
+/* Confirmation */
+.reservation_details {
+    padding: 50px 0;
+    font-family: Arial, sans-serif;
+}
+
+.title_confirmation {
+    text-align: center;
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.details_item {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.details_item h4 {
+    font-size: 18px;
+    color: #202020;
+    margin-bottom: 10px;
+}
+
+.details_item ul {
+    list-style: none;
+    padding: 0;
+}
+
+.details_item ul li {
+    font-size: 14px;
+    color: #666;
+    padding: 5px 0;
+}
+
+.details_item ul li span {
+    font-weight: bold;
+    color: #333;
+}
+
+.order_details_table {
+    margin-top: 30px;
+}
+
+.order_details_table h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #333;
+    background-color: #fff;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.table thead th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    color: #333;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.table tbody tr td h5,
+.table tbody tr td p,
+.table tbody tr td h4 {
+    margin: 0;
+    color: #666;
+}
+
+.table tbody tr:last-child td {
+    font-weight: bold;
+}
+
+/* details Room */
+.detail-frame {
+    border: 2px solid #606161;
+    /* Bordure bleue */
+    border-radius: 10px;
+    /* Coins arrondis */
+    padding: 20px;
+    margin-top: 50px;
+    /* margin: 20px auto; */
+    max-width: 800px;
+    /* Largeur maximum du cadre */
+    background-color: #f8f9fa;
+    /* Couleur de fond gris clair */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Ombre portée */
+}
+
+.s_product_text h3,
+.s_product_text h2 {
+    color: #343a40;
+    /* Couleur des titres */
+}
+
+.list li {
+    margin: 5px 0;
+    /* Marge entre les éléments de la liste */
+}
+
+.product_count label {
+    margin-right: 10px;
+    /* Espacement entre le label et le champ de saisie */
+}
+
+.margen-Room {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-left: 60px;
+}
+
+.custom-h5 {
+    font-size: 1.25rem;
+    /* Taille de la police, correspond à environ 20px */
+    font-weight: 500;
+    /* Graisse de la police */
+    /* margin: 0.5rem 0;  */
+    color: #333;
+    /* Couleur du texte */
+}
+
+.margen-Room-btn {
+    background-color: #271212;
+}
+
+.btn-detail {
+    display: inline-block;
+    /* Affichage en ligne */
+    font-weight: 400;
+    /* Graisse de la police */
+    color: #fff;
+    /* Couleur du texte */
+    text-align: center;
+    /* Alignement du texte */
+    text-decoration: none;
+    /* Pas de soulignement */
+    vertical-align: middle;
+    /* Alignement vertical */
+    user-select: none;
+    /* Désactive la sélection de texte */
+    padding: 0.375rem 0.75rem;
+    /* Padding du bouton */
+    border: 1px solid transparent;
+    /* Bordure transparente */
+    border-radius: 0.25rem;
+    /* Bordure arrondie */
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    /* Transition douce */
+}
+
+.btn-primary-detail {
+    color: #fff;
+    /* Couleur du texte pour le bouton primaire */
+    background-color: #271212;
+    /* Couleur de fond pour le bouton primaire */
+    border-color: #271212;
+    /* Couleur de bordure pour le bouton primaire */
+}
+
+.btn-primary-detail:hover {
+    color: #fff;
+    /* Couleur du texte au survol */
+    background-color: #271212;
+    /* Couleur de fond au survol */
+    border-color: #271212;
+    /* Couleur de bordure au survol */
+}
+
+.btn-primary-detail:focus,
+.btn-primary-detail.focus {
+    box-shadow: 0 0 0 0.2rem #271212;
+    /* Ombre au focus */
+}
+
+
+/* home reservation */
+.homereservation-container {
+    border: 1px solid #000;
+    /* Bordure noire */
+    background-color: #fff;
+    /* Fond blanc */
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 1000px;
+    margin: 20px auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.image-pading {
+    margin-top: 70px;
+}
+
+.homereservation-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.homereservation-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 150%;
+}
+
+.homereservation-group {
+    flex: 1 1 50px;
+    /* Taille minimale de 250px, mais peut s'étendre */
+    margin-bottom: 15px;
+}
+
+.homereservation-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.homereservation-group input,
+.homereservation-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.homereservation-group input::placeholder {
+    color: #aaa;
+}
+
+.homereservation-group input:focus,
+.homereservation-group select:focus {
+    border-color: #007bff;
+}
+
+.homereservation-button-group {
+    text-align: right;
+    width: 100%;
+    /* Pour s'aligner à droite de l'écran */
+    margin-top: 25px;
+}
+
+.homereservation-button-group button {
+    background-color: #5bc8ac;
+    border: none;
+    padding: 10px 20px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.homereservation-button-group button:hover {
+    background-color: #48a997;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .homereservation-section {
+        flex-direction: column;
+    }
+
+    .homereservation-button-group {
+        text-align: center;
+    }
+}
+
+/* kfjd */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+
+main {
+    padding: 20px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+}
+
+/* footer {
+    text-align: center;
+    padding: 10px 0;
+    background-color: #f1f1f1;
+} */
+.margen-1-basket {
+    margin-top: 50px;
+}
+
+
+/* services */
+/* Style de la section d'introduction des services */
+.services-intro {
+    padding: 100px 0;
+    background-color: #f9f9f9;
+}
+
+.services-intro .service-intro-text {
+    margin-bottom: 100px;
+}
+
+.services-intro .section-heading {
+    margin-bottom: 30px;
+}
+
+.services-intro .section-heading .line- {
+    width: 50px;
+    height: 3px;
+    background-color: #ff6b6b;
+    margin-bottom: 15px;
+}
+
+.services-intro h2 {
+    font-size: 36px;
+    color: #333;
+}
+
+.services-intro p {
+    font-size: 16px;
+    color: #777;
+}
+
+.services-intro .btn {
+    background-color: #ff6b6b;
+    color: #fff;
+    padding: 10px 30px;
+    text-decoration: none;
+}
+
+/* Style pour les fonctionnalités individuelles */
+.services-intro .single-cool-fact {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.services-intro .single-cool-fact i {
+    font-size: 40px;
+    color: #ff6b6b;
+}
+
+.services-intro .single-cool-fact p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Style de la section des fonctionnalités principales */
+/*  */
+
+/* Style de la section des services */
+.services-area {
+    padding: 100px 0;
+}
+
+.services-area .single-service-area {
+    text-align: center;
+    margin-bottom: 100px;
+    transition: transform 0.3s ease;
+}
+
+.services-area .single-service-area:hover {
+    transform: scale(1.05);
+}
+
+.services-area i {
+    font-size: 40px;
+    color: #ff6b6b;
+    margin-bottom: 15px;
+}
+
+.services-area h4 {
+    font-size: 22px;
+    color: #333;
+}
+
+.services-area p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* //footer */
+/* Footer Styling */
+footer {
+    background-color: #2c2c2c;
+    color: #fff;
+    padding: 40px 20px;
+    font-size: 0.9em;
+}
+
+.footer-1-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-1-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #444;
+}
+
+.footer-1-col {
+    flex: 1 1 200px;
+}
+
+.footer-1-col h4 {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: #1e90ff;
+}
+
+.footer-1-col p,
+.footer-1-col ul,
+.footer-1-col a {
+    color: #ccc;
+    margin: 0;
+}
+
+.footer-1-col ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.footer-1-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-1-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-1-col ul li a:hover {
+    color: #1e90ff;
+}
+
+.footer-1-social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-1-social-icons a {
+    color: #ccc;
+    font-size: 1.2em;
+    transition: color 0.3s;
+}
+
+.footer-1-social-icons a:hover {
+    color: #1e90ff;
+}
+
+.footer-1-bottom {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.footer-1-bottom a {
+    color: #1e90ff;
+    text-decoration: none;
+}
+
+.footer-1-bottom a:hover {
+    color: #00bfff;
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+    .footer-1-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-1-col {
+        text-align: center;
+    }
+
+    .footer-1-social-icons {
+        justify-content: center;
+    }
+}
+
+/* Avtar */
+/* #AvatarconnectdUser {
+    display: block; 
+    width: 300px; 
+    height: 300px; 
+    background-color: #f0f0f0; 
+    border: 5px solid black; 
+    border-radius: 8%; 
+    padding: 10px;
+    box-sizing: border-box;
+} */
+
+.image-1-overlay {
+    margin-top: -50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* height: 100%; */
+}
+
+.profile-1 {
+    font-style: normal;
+    color: blue;
+    font-size: xx-large;
+}
+
+.Maison-2 {
+    font-style: normal;
+    color: #271212;
+    font-size: xx-large;
+    margin-bottom: 35px;
+}
+
+.Maison-1 {
+    font-style: normal;
+    color: black;
+    font-size: 120%;
+}
+
+/* styles.css Paiment */
+
+
+.paiment\:container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #eceaea;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0);
+    border-radius: 20px;
+}
+
+.paiment\:title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.paiment\:form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.paiment\:group {
+    display: flex;
+    flex-direction: column;
+}
+
+.paiment\:label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+    display: flex;
+    align-items: center;
+}
+
+.paiment\:icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.paiment\:input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 100%;
+}
+
+.paiment\:input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.paiment\:button {
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.paiment\:button:hover {
+    background-color: #0056b3;
+}
+
+/* recu paiment */
+
+/* styles.css */
+.recu\:body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f8ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.recu\:receipt {
+    text-align: center;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 400px;
+}
+
+.recu\:icon-check {
+    font-size: 50px;
+    color: #4caf50;
+    background: #e8f5e9;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    animation: recu-pop 0.5s ease-out;
+}
+
+@keyframes recu-pop {
+    0% {
+        transform: scale(0);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.recu\:check {
+    font-size: 40px;
+    margin: 0;
+    line-height: 1;
+}
+
+.recu\:title {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #333333;
+}
+
+.recu\:message {
+    color: #666666;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.recu\:details {
+    font-size: 14px;
+    color: #444;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.recu\:button {
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.recu\:button:hover {
+    background-color: #0056b3;
+}
+
+.room-carousel-img {
+    max-width: 600px;
+    width: 100%;
+    /* Pour s'adapter au conteneur */
+    height: 100%;
+    /* Pour conserver les proportions */
+}
+
+
+.villa-service-lux {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+.villa-service-lux-body {
+    line-height: 1.6;
+}
+
+.villa-service-lux-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/api/placeholder/1920/600');
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.villa-service-lux-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.villa-service-lux-services,
+.villa-service-lux-events {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.villa-service-lux-section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.villa-service-lux-section-title h2 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.villa-service-lux-section-title p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.villa-service-lux-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.villa-service-lux-service-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.villa-service-lux-service-card:hover {
+    transform: translateY(-5px);
+}
+
+.villa-service-lux-service-card h3 {
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.villa-service-lux-service-card p {
+    color: #666;
+}
+
+.villa-service-lux-events {
+    background: #f9f9f9;
+}
+
+.villa-service-lux-event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.villa-service-lux-event-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.villa-service-lux-event-card:hover {
+    transform: translateY(-5px);
+}
+
+.villa-service-lux-event-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.villa-service-lux-event-content {
+    padding: 1.5rem;
+}
+
+.villa-service-lux-event-date {
+    color: #e74c3c;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.villa-service-lux-party-nights {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/api/placeholder/1920/600');
+    /* background-size: cover;*/
+    background-position: center;
+    color: white;
+    padding: 5rem 2rem;
+    text-align: center;
+    margin: 0 auto;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    max-width: 1000px;
+
+}
+
+.villa-service-lux-party-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.villa-service-lux-party-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.villa-service-lux-party-feature {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.villa-service-lux-cta {
+    text-align: center;
+    padding: 4rem 4rem;
+    background: #2c3e50;
+    color: white;
+    margin: 0 auto;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    max-width: 1000px;
+
+}
+
+.villa-service-lux-cta-Titre {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: #31302f;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+    margin-top: 1.5rem;
+}
+
+.villa-service-lux-cta-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: #e74c3c;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+    margin-top: 1.5rem;
+}
+
+.villa-service-lux-cta-button:hover {
+    background: #c0392b;
+}
+
+.villa-service-lux-price-tag {
+    display: inline-block;
+    background: #e74c3c;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-top: 1rem;
+}
+
+.villa-service-lux-price-tag-title {
+    display: inline-block;
+    /* background: #e74c3c; */
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-top: 1rem;
+}
+
+.p-phrase {
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .villa-service-lux-hero h1 {
+        font-size: 2rem;
+    }
+}
+
+.center-menu-section {
+    display: flex;
+    /* Active Flexbox */
+    justify-content: center;
+    /* Centre horizontalement */
+    align-items: center;
+    /* Centre verticalement */
+    /* height: 100vh;               */
+    margin: 0;
+    /* Supprime les marges par défaut */
+}
+
+/* owner */
+/* Style générique pour tous les boutons du groupe */
+.btn-group-owner {
+    display: flex;
+    gap: 10px;
+    /* Espace entre les boutons */
+}
+
+/* Boutons spécifiques */
+.btn-owner {
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.btn-warning-owner {
+    background-color: #ffc107;
+    color: #fff;
+    border: none;
+}
+
+.btn-danger-owner {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+}
+
+.btn-success-owner {
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+}
+
+/* Ajout d'un effet au survol */
+.btn-owner:hover {
+    opacity: 0.9;
+}
+
+/* recomendation  */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.bodyRecomendation {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.carouselRecomendation {
+    max-width: 800px;
+    width: 100%;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 40px 20px;
+    position: relative;
+}
+
+.testimonials-title {
+    text-align: center;
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.testimonial-slide {
+    display: none;
+    text-align: center;
+    padding: 0 40px;
+}
+
+.testimonial-slide.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.client-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    object-fit: cover;
+}
+
+.stars {
+    color: #ffd700;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.client-name {
+    font-weight: bold;
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.client-role {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.nav-button:hover {
+    background-color: #f5f5f5;
+}
+
+.prev-button {
+    left: 10px;
+}
+
+.next-button {
+    right: 10px;
+}
+
+.dots-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #ddd;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: #2563eb;
+}
+
+@media (max-width: 600px) {
+    .carouselRecomendation {
+        padding: 20px 10px;
+    }
+
+    .testimonial-slide {
+        padding: 0 20px;
+    }
+
+    .testimonial-text {
+        font-size: 16px;
+    }
+}
+
+.service-image {
+    margin-left: 280px;
+    height: 450px;
+    width: 750px;
+}
+
+.service-tex {
+    margin-left: 730px;
+    background-color: rgba(255, 255, 255, 0.9);
+    /* Padding pour espacer le texte du bord */
+    border-radius: 8px;
+    /* Coins arrondis */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Ombre */
+    text-align: center;
+    /* Centrer le texte */
+    width: 700%;
+    height: 45%;
+    /* Largeur ajustée pour ne pas déborder */
+    max-width: 400px;
+    /* Centrer horizontalement */
+    position: absolute;
+    top: 10%;
+    transform: translate(-50%, -50%);
+}
+
+.service-button {
+    margin-left: 590px;
+    margin-top: 120px;
+    background-color: #FF5733;
+    text-align: center;
+    width: 250px;
+    height: 50px;
+    /* Couleur du bouton */
+    color: #fff;
+    border: none;
+    /* Pas de bordure */
+    border-radius: 5px;
+    /* Coins arrondis */
+}
